@@ -8,7 +8,7 @@ import { registerDeleteCustomerTool } from "./tools/delete-customer.ts";
 import { registerApiInfoResource } from "./resources/api-info.ts";
 import { registerFindCustomerPrompt } from "./prompts/findCustomer.ts";
 
-const BASE_URL = "http://localhost:9999/v1";
+const BASE_URL = process.env.CUSTOMERS_API_URL!;
 const SERVICE_TOKEN = process.env.SERVICE_TOKEN!
 const service = new CustomerService(BASE_URL, SERVICE_TOKEN);
 

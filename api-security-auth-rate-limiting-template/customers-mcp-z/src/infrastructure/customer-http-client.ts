@@ -7,7 +7,7 @@ export class CustomerHttpClient {
 
     constructor(baseUrl: string, serviceToken: string) {
         this.baseUrl = baseUrl;
-        this.authHeaders = { Authorization: `Bearer ${serviceToken}` };
+        this.authHeaders = { 'X-Service-Token': serviceToken };
     }
 
     async #assertOk(res: Response): Promise<void> {
