@@ -15,6 +15,9 @@ services:
     volumes:
       - .:/src
       - nodemodules:/src/node_modules
+    networks:
+      - default
+      - pos-grad-env_default
     depends_on:
       - mongodb
 
@@ -28,3 +31,7 @@ services:
 
 volumes:
   nodemodules: {}
+
+networks:
+  pos-grad-env_default:
+    external: true

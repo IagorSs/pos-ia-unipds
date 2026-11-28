@@ -1,7 +1,7 @@
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 
-const API_URL = process.env.CUSTOMERS_API_URL ?? 'http://localhost:9999/v1'
+const API_URL = process.env.CUSTOMERS_API_URL
 
 export async function getServiceToken(): Promise<string> {
   const res = await fetch(`${API_URL}/auth/service-token`, {
@@ -10,7 +10,7 @@ export async function getServiceToken(): Promise<string> {
     body: JSON.stringify({
       username: 'erickwendel',
       password: '123123',
-      adminSuperSecret: 'AM I THE BOSS?',
+      adminSuperSecret: process.env.ADMIN_SUPER_SECRET,
     }),
   })
   if (!res.ok) throw new Error(`Failed to get service token: ${res.status}`)
