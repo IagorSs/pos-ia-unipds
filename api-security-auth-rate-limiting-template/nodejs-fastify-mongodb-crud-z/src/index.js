@@ -208,7 +208,7 @@ fastify.addHook('preHandler', (req, res, done) => {
 
 if (!isTestEnv) {
     const serverInfo = await fastify.listen({
-        port: process.env.PORT || 9999,
+        port: process.env.PORT,
         host: '::',
     })
 
