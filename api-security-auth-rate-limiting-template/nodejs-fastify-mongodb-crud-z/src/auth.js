@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { REQUESTS_PER_MINUTE } from './config.js'
 
 export const authUsers = [{
     username: 'erickwendel',
@@ -15,6 +16,12 @@ export const JWT_SECRET = process.env.JWT_SECRET
 export const ADMIN_SUPER_SECRET = process.env.ADMIN_SUPER_SECRET
 // TODO save on DB
 const issueServiceTokens = new Map()
+
+export const rateLimitOptions = {
+    max: REQUESTS_PER_MINUTE,
+    timeWindow: '1 minute',
+    keyGenerator: (request) => request.headers?.authorization ?? request.headers?.['x-service-token'] ?? request.ip
+}
 
 export function initAuthRoute(fastify) {
     fastify.addHook('onRequest', async (request, reply) => {
