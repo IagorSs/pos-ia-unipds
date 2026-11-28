@@ -220,9 +220,8 @@ export const server = fastify
 
 // import { authUsers } from './auth.js'
 
-// const adminUser = authUsers.at(0)
-// const memberUser = authUsers.at(1)
-// const user = adminUser
+// const [adminUser, memberUser] = authUsers
+// const user = memberUser
 
 // console.log(user)
 
