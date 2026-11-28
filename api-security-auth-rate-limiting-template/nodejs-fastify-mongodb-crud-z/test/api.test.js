@@ -100,8 +100,8 @@ describe('API Workflow', () => {
     after(async () => _testServer.close())
 
 
-    describe.skip('POST /v1/auth/service-token', () => {
-        const ADMIN_SUPER_SECRET = 'AM I THE BOSS?'
+    describe('POST /v1/auth/service-token', () => {
+        const ADMIN_SUPER_SECRET = process.env.ADMIN_SUPER_SECRET
 
         it('should return role and a UUID serviceToken for valid admin credentials', async () => {
             const res = await _testServer.inject({
@@ -150,7 +150,7 @@ describe('API Workflow', () => {
     })
 
     describe.skip('Service token - API access & rate limiting', () => {
-        const ADMIN_SUPER_SECRET = 'AM I THE BOSS?'
+        const ADMIN_SUPER_SECRET = process.env.ADMIN_SUPER_SECRET
 
         it(`should allow API access and rate limit after ${REQUESTS_PER_MINUTE} requests with the service token`, async () => {
             const tokenRes = await _testServer.inject({
@@ -159,7 +159,7 @@ describe('API Workflow', () => {
                 payload: { username: 'erickwendel', password: '123123', adminSuperSecret: ADMIN_SUPER_SECRET },
             })
             const { serviceToken } = await tokenRes.json()
-            const serviceAuthHeaders = { Authorization: `Bearer ${serviceToken}` }
+            const serviceAuthHeaders = { 'X-Service-Token': serviceToken }
             const opts = { method: 'GET', url: `${_testServerAddress}/v1/customers`, headers: serviceAuthHeaders }
 
             for (let i = 1; i <= REQUESTS_PER_MINUTE; i++) {

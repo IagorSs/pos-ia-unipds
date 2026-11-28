@@ -2,7 +2,7 @@ import Fastify from 'fastify'
 import fastifyJwt from '@fastify/jwt'
 import { getDb } from './db.js'
 import { ObjectId } from 'mongodb'
-import { initAuthRoute, JWT_SECRET, requireRole } from './auth.js';
+import { ADMIN_SUPER_SECRET, initAuthRoute, JWT_SECRET, requireRole } from './auth.js';
 
 const isTestEnv = process.env.NODE_ENV === 'test';
 if (!isTestEnv && !process.env.DB_NAME) {
@@ -224,27 +224,31 @@ if (!isTestEnv) {
 
 export const server = fastify
 
-
 // import { authUsers } from './auth.js'
 
 // const [adminUser, memberUser] = authUsers
-// const user = memberUser
+// const user = adminUser
 
 // console.log(user)
 
 // const authResponse = await fastify.inject({
 //     method: 'POST',
-//     url: `/v1/auth/login`,
-//     payload: user,
+//     url: `/v1/auth/service-token`,
+//     payload: {
+//         ...user,
+//         adminSuperSecret: ADMIN_SUPER_SECRET
+//     },
 // })
-// const { token } = await authResponse.json()
-// console.log(token)
+// const { role, serviceToken } = await authResponse.json()
+// console.log(role, serviceToken)
 
 // const createCustomerResponse = await fastify.inject({
 //     method: 'POST',
 //     url: `/v1/customers`,
 //     headers: {
+//         // Choose one of them 
 //         'Authorization': `bearer ${token}`
+//         'X-Service-Token': serviceToken
 //     },
 //     payload: { name: 'test', phone: 'test' },
 // })
